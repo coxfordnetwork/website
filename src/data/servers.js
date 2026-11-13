@@ -54,27 +54,29 @@ const servers = [
         id: 'vanilla++',
         name: 'Vanilla++',
         blurb: 'Vanilla Minecraft, but with some quality-of-life enhancements.',
-        // Copy-and-paste into Prism, like the other instances. No `links` yet;
-        // add a Modrinth entry here if the pack is ever published there.
+        // Hosted as a Google Drive folder, so the row copies the folder link
+        // and offers to open it rather than pretending it is a .zip/.mrpack.
         copyOnly: true,
-        copyLabel: 'Copy instance link',
+        copyLabel: 'Copy Drive link',
+        links: [{ label: 'Open in Google Drive', href: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing' }],
         external: {
-          url: 'https://github.com/coxfordnetwork/modpacks/tree/Vanilla++',
-          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/Vanilla++.zip',
+          url: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing',
+          download: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing',
         },
       },
       {
         id: 'consolerevamp',
-        name: 'ConsoleRevamp',
+        name: 'LegacyConsole',
         blurb: 'Java Edition, but with an Xbox 360 vibe. controller support, old textures and sounds, console settings. Built for a TV.',
         // Same mod list as BasicallyVanilla plus Controlify, on the same
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
 
         copyOnly: true,
-        copyLabel: 'Copy instance link',
+        copyLabel: 'Copy Drive link',
+        links: [{ label: 'Open in Google Drive', href: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing' }],
         external: {
-          url: 'https://github.com/coxfordnetwork/modpacks/tree/ConsoleRevamp',
-          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/ConsoleRevamp.zip',
+          url: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing',
+          download: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing',
         },
       },
     ],
