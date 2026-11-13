@@ -54,14 +54,13 @@ const servers = [
         id: 'vanilla++',
         name: 'Vanilla++',
         blurb: 'Vanilla Minecraft, but with some quality-of-life enhancements.',
-        // Hosted as a Google Drive folder, so the row copies the folder link
-        // and offers to open it rather than pretending it is a .zip/.mrpack.
+        // Copy-and-paste into Prism / Modrinth App. `download` must be a direct
+        // link to a single .zip — a Drive *folder* link can't be imported.
         copyOnly: true,
-        copyLabel: 'Copy Drive link',
-        links: [{ label: 'Open in Google Drive', href: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing' }],
+        copyLabel: 'Copy instance link',
         external: {
           url: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing',
-          download: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing',
+          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/Vanilla++.zip',
         },
       },
       {
@@ -72,11 +71,10 @@ const servers = [
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
 
         copyOnly: true,
-        copyLabel: 'Copy Drive link',
-        links: [{ label: 'Open in Google Drive', href: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing' }],
+        copyLabel: 'Copy instance link',
         external: {
           url: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing',
-          download: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing',
+          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/ConsoleRevamp.zip',
         },
       },
     ],
