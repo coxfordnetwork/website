@@ -68,14 +68,13 @@ const servers = [
         blurb: 'Java Edition, but with an Xbox 360 vibe. controller support, old textures and sounds, console settings. Built for a TV.',
         // Same mod list as BasicallyVanilla plus Controlify, on the same
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
-        // Still on Drive: the LegacyConsole repo has no instance files yet.
-        // Once they are pushed, switch `download` to
-        // https://github.com/coxfordnetwork/LegacyConsole/archive/main/LegacyConsole.zip
+        // Same GitHub main-branch zip scheme as Vanilla++ above. The import
+        // only works once the instance files are pushed to the repo.
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
-          url: 'https://drive.google.com/file/d/1MDGhSZfRFTgz9CfhbsxBaLNq9Urg69L9/view',
-          download: 'https://drive.usercontent.google.com/download?id=1MDGhSZfRFTgz9CfhbsxBaLNq9Urg69L9&export=download&confirm=t',
+          url: 'https://github.com/coxfordnetwork/LegacyConsole',
+          download: 'https://github.com/coxfordnetwork/LegacyConsole/archive/main/LegacyConsole.zip',
         },
       },
     ],
