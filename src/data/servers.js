@@ -50,13 +50,16 @@ const servers = [
         id: 'vanilla++',
         name: 'Vanilla++',
         blurb: 'Vanilla Minecraft, but with some quality-of-life enhancements.',
-        // Copy-and-paste into Prism / Modrinth App. `download` must be a direct
-        // link to a single .zip — a Drive *folder* link can't be imported.
+        // Copy-and-paste into Prism / Modrinth App. `download` is GitHub's zip
+        // of the repo's main branch, so it never changes and always serves the
+        // latest push. The last path segment is free text: Prism names the
+        // imported instance after it, so keep it as the pack's name.
+        // The repo must stay public — Prism can't log in to GitHub.
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
-          url: 'https://drive.google.com/file/d/1m0molboFKa3FLkZ3jmwcq-eFRKQvNHfJ/view',
-          download: 'https://drive.usercontent.google.com/download?id=1m0molboFKa3FLkZ3jmwcq-eFRKQvNHfJ&export=download&confirm=t',
+          url: 'https://github.com/coxfordnetwork/VanillaPlusPlus',
+          download: 'https://github.com/coxfordnetwork/VanillaPlusPlus/archive/main/Vanilla++.zip',
         },
       },
       {
@@ -65,7 +68,9 @@ const servers = [
         blurb: 'Java Edition, but with an Xbox 360 vibe. controller support, old textures and sounds, console settings. Built for a TV.',
         // Same mod list as BasicallyVanilla plus Controlify, on the same
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
-
+        // Still on Drive: the LegacyConsole repo has no instance files yet.
+        // Once they are pushed, switch `download` to
+        // https://github.com/coxfordnetwork/LegacyConsole/archive/main/LegacyConsole.zip
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
