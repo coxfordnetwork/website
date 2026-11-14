@@ -36,5 +36,4 @@ $PNPM install --frozen-lockfile || { echo "install failed" >&2; exit 1; }
 
 echo
 echo "  done. ./start.sh runs the dev server on http://localhost:3000"
-echo "  To publish for real: ~/Desktop/Services/infra/bin/coxford site"
 echo

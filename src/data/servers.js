@@ -25,30 +25,26 @@
  * - docs:       the server's documentation page (address, how to join).
  * - instances:  the client setups for this server, rendered as the table on its
  *               doc page. Zero, one or several — a vanilla server can have
- *               none, and nothing renders. Each is either
- *                 { id, name, blurb?, modpackId }
- *                   a pack we build; its files come from the latest release of
- *                   the matching entry in modpacks.js, and the row offers
- *                   whichever of .mrpack / .zip that release actually has.
- *                 { id, name, blurb?, external: { version, url, download } }
- *                   a pack someone else publishes; the row offers that link.
+ *               none, and nothing renders. Each is
+ *                 { id, name, blurb?, external: { version?, url, download } }
+ *               where `download` is a direct link to the file (for our packs, a
+ *               zip on Google Drive — see the README) and `url` is its page.
  *               Add `copyOnly: true` (with an optional `copyLabel`) when the file
  *               is only useful pasted into a launcher rather than downloaded — a
  *               MultiMC/Prism instance zip, or a CurseForge pack. The row then
- *               shows a copy button instead of the split Download menu, so it
- *               never offers a .mrpack or .zip entry that would not work.
+ *               shows a copy button instead of the split Download menu.
  *               `links: [{ label, href }]` adds entries beside it (the pack's
  *               own page, say); with none, the copy button stands alone.
  */
 const servers = [
   {
-    id: 'creative',
+    id: 'minecraft',
     name: 'Coxford MC',
     platform: 'Minecraft',
     address: 'mc.coxford.net',
     version: '1.8-26.3',
-    description: 'survival, minigames, and good vibes',
-    docs: '/docs/servers/creative/',
+    description: 'java server that bedrock can join too, with plug-and-play modpacks',
+    docs: '/docs/servers/minecraft/',
     instances: [
       {
         id: 'vanilla++',
@@ -59,8 +55,8 @@ const servers = [
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
-          url: 'https://drive.google.com/drive/folders/1fbQTZqpOpCRud8uMQ8ujlVot1Y2Z_mqf?usp=sharing',
-          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/Vanilla++.zip',
+          url: 'https://drive.google.com/file/d/1m0molboFKa3FLkZ3jmwcq-eFRKQvNHfJ/view',
+          download: 'https://drive.usercontent.google.com/download?id=1m0molboFKa3FLkZ3jmwcq-eFRKQvNHfJ&export=download&confirm=t',
         },
       },
       {
@@ -73,8 +69,8 @@ const servers = [
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
-          url: 'https://drive.google.com/drive/folders/1pUl-HRFhF34jiIBH9Aom9U65qBs5wYoA?usp=sharing',
-          download: 'https://github.com/coxfordnetwork/modpacks/archive/refs/heads/ConsoleRevamp.zip',
+          url: 'https://drive.google.com/file/d/1MDGhSZfRFTgz9CfhbsxBaLNq9Urg69L9/view',
+          download: 'https://drive.usercontent.google.com/download?id=1MDGhSZfRFTgz9CfhbsxBaLNq9Urg69L9&export=download&confirm=t',
         },
       },
     ],

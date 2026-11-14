@@ -1,5 +1,6 @@
 # coxford.net
-[![Netlify Status](https://api.netlify.com/api/v1/badges/2f78fc7a-bd11-4db7-a5b8-6dc0477d7c7f/deploy-status)](https://app.netlify.com/projects/coxford/deploys)
+
+Published by GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`).
 
 ```bash
 pnpm install
@@ -7,8 +8,10 @@ pnpm start      # dev server
 pnpm run build  # production build
 ```
 
-- Servers: `src/data/servers.js`
-- Modpacks we build ourselves (GitHub release sources): `src/data/modpacks.js`; other packs are pinned per server in `servers.js`
+- Servers and their instances (modpack download links): `src/data/servers.js`
 - Docs: `docs/`, sidebar in `sidebars.js`
+- Screenshots: drop images into `static/img/gallery/<server id>/`; they appear on that server's page automatically
 
-Publishing a GitHub release on the modpacks repo updates the site automatically, including the pack's mod list (read from the `.mrpack` itself).
+## Updating a modpack
+
+Each instance is a Prism Launcher instance, zipped, hosted as a single file on Google Drive. The site links to that file by its ID, so to ship a new build, replace the file in place: upload the new zip with the same name and choose **Replace existing file** (or right-click → File information → Manage versions → Upload new version). The link stays the same and the site needs no change. Uploading it as a new file gives it a new ID, and `servers.js` would need the new link.

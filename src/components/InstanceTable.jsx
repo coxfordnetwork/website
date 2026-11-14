@@ -1,9 +1,7 @@
 import Link from '@docusaurus/Link'
 import { clsx } from 'clsx'
 import { useEffect, useRef, useState } from 'react'
-import modpacks from '../data/modpacks'
 import servers from '../data/servers'
-import { assetByExt, fetchReleases } from '../utils/github'
 
 function Chevron() {
   return (
@@ -70,41 +68,12 @@ function CopyButton({ text, label, className }) {
 /**
  * One instance: its name on the left, a split download button on the right.
  *
- * The menu is built from the files that actually exist for this instance, not
- * from a fixed list — a pack we build offers whichever of .mrpack / .zip its
- * latest release has attached, an external pack offers the single link it
- * publishes. Nothing in the menu is ever a dead entry.
+ * The link comes from the instance's `external.download` in servers.js. An
+ * instance without one shows "Unavailable" rather than a dead button.
  */
 function InstanceRow({ instance, minecraft }) {
-  const modpack = instance.modpackId ? modpacks.find((m) => m.id === instance.modpackId) : null
-  const [release, setRelease] = useState(null)
-  const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
-
-  useEffect(() => {
-    if (!modpack) {
-      return undefined
-    }
-
-    let cancelled = false
-
-    fetchReleases(modpack)
-      .then((releases) => {
-        if (!cancelled) {
-          setRelease(releases[0] || null)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setFailed(true)
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [modpack])
 
   useEffect(() => {
     if (!open) {
@@ -132,20 +101,12 @@ function InstanceRow({ instance, minecraft }) {
   }, [open])
 
   const external = instance.external
-  const mrpackUrl = release ? assetByExt(release, '.mrpack')?.browser_download_url : null
-  const zipUrl = release ? assetByExt(release, '.zip')?.browser_download_url : external?.download || null
-  const primaryUrl = mrpackUrl || zipUrl
-  const version = release?.tag_name || external?.version || null
+  const primaryUrl = external?.download || null
+  const version = external?.version || null
 
   const extraLinks = instance.links || []
 
-  const actions = [
-    mrpackUrl && { key: 'mrpack', label: 'Download .mrpack (Modrinth)', href: mrpackUrl },
-    zipUrl && { key: 'zip', label: 'Download .zip', href: zipUrl },
-  ].filter(Boolean)
-
-  const pending = modpack && !release && !failed
-  const missing = !primaryUrl && !pending
+  const actions = primaryUrl ? [{ key: 'download', label: 'Download', href: primaryUrl }] : []
 
   return (
     <div className="tw-flex tw-items-start tw-justify-between tw-gap-4 tw-py-4 tw-border-0 tw-border-b tw-border-solid tw-border-base-300">
@@ -158,15 +119,7 @@ function InstanceRow({ instance, minecraft }) {
       </div>
 
       <div className="tw-relative tw-shrink-0" ref={wrapRef}>
-        {pending && (
-          <span className="tw-btn tw-btn-sm tw-btn-disabled tw-animate-pulse tw-whitespace-nowrap">Loading…</span>
-        )}
-
-        {missing && (
-          <span className="tw-text-sm tw-opacity-70 tw-whitespace-nowrap">
-            {modpack ? <Link to={`https://github.com/${modpack.repo}/releases`}>No build yet</Link> : 'Unavailable'}
-          </span>
-        )}
+        {!primaryUrl && <span className="tw-text-sm tw-opacity-70 tw-whitespace-nowrap">Unavailable</span>}
 
         {/* copyOnly: the file is only useful pasted into a launcher's importer
             (Prism takes a URL and detects the format). A "Download" button would

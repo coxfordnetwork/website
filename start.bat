@@ -4,8 +4,8 @@ REM
 REM   start.bat            dev server with hot reload, http://localhost:3000
 REM   start.bat --build    production build, then serve it
 REM
-REM This is for working on the site. The live site is served by Caddy on the
-REM Mac from infra/www/coxford.net - deploy with: coxford site
+REM This is for working on the site. The live site is built and published by
+REM GitHub Pages on every push to main (see .github/workflows/deploy.yml).
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 

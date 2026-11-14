@@ -4,8 +4,8 @@
 #   ./start.sh            dev server with hot reload, http://localhost:3000
 #   ./start.sh --build    production build, then serve it (what visitors get)
 #
-# This is for working on the site. The live site is served by Caddy from
-# infra/www/coxford.net — deploy with: coxford site
+# This is for working on the site. The live site is built and published by
+# GitHub Pages on every push to main (see .github/workflows/deploy.yml).
 set -u
 cd "$(dirname "$0")" || exit 1
 

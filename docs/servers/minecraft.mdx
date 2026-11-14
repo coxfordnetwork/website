@@ -1,0 +1,36 @@
+---
+title: Coxford MC
+---
+
+import Address from '@site/src/components/Address'
+import Gallery from '@site/src/components/Gallery'
+import InstanceTable from '@site/src/components/InstanceTable'
+import servers from '@site/src/data/servers'
+
+export const server = servers.find((s) => s.id === 'minecraft')
+
+# Coxford MC
+
+A Minecraft: Java Edition server, version **{server.version}**. Bedrock Edition players can join too, though not everything works there. It supports a range of mods, and the modpack presets below are plug-and-play: import one with open-source tools and you are ready to join.
+
+<Address server={server} />
+
+<Gallery serverId="minecraft" />
+
+## Joining
+
+Vanilla Minecraft works. For a ready-made setup, import one of these instances into [Prism Launcher](https://prismlauncher.org/) — they are all compatible with the server.
+
+<InstanceTable serverId="minecraft" />
+
+**1.** Press **Copy instance link** on the instance you want.
+
+**2.** In Prism Launcher, click **Add Instance**, top-left.
+
+![Prism Launcher's main window, with the Add Instance button highlighted in the top-left corner](/img/prism/1-add-instance.png)
+
+**3.** Choose **Import**, paste the link, and press **OK**. Prism downloads and sets up the instance — the packs are large, so give it a few minutes.
+
+![The Import pane of the New Instance window, with Import selected on the left and the pack link pasted into the direct-download field](/img/prism/2-paste-link.png)
+
+**4.** Launch it, then *Multiplayer → Add Server* and paste the address above.
