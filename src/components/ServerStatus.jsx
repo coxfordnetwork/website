@@ -73,11 +73,11 @@ function ServerCard({ server }) {
             <CopyButton
               text={server.address}
               label="Copy IP"
-              className="tw-btn-sm tw-btn-primary tw-whitespace-nowrap"
+              className="tw-btn-primary tw-whitespace-nowrap"
               title="Copy server address"
             />
           )}
-          <Link to={server.docs} className={`tw-btn tw-btn-sm tw-normal-case tw-whitespace-nowrap ${styles.more}`}>
+          <Link to={server.docs} className={`tw-btn tw-normal-case tw-whitespace-nowrap ${styles.more}`}>
             Read More
           </Link>
         </span>
@@ -100,11 +100,11 @@ function ServerCard({ server }) {
                       text={download}
                       tooltip={download}
                       label={instance.copyLabel || 'Copy link'}
-                      className="tw-btn-sm tw-btn-primary tw-whitespace-nowrap"
+                      className="tw-btn-primary tw-whitespace-nowrap"
                     />
                   )}
                   {download && !instance.copyOnly && (
-                    <Link href={download} className="tw-btn tw-btn-sm tw-btn-primary tw-normal-case tw-whitespace-nowrap">
+                    <Link href={download} className="tw-btn tw-btn-primary tw-normal-case tw-whitespace-nowrap">
                       Download
                     </Link>
                   )}

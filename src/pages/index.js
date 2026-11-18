@@ -1,6 +1,5 @@
 import Head from '@docusaurus/Head'
 import Layout from '@theme/Layout'
-import { useEffect } from 'react'
 import ServerStatus from '../components/ServerStatus'
 import styles from './index.module.css'
 
@@ -9,14 +8,6 @@ import styles from './index.module.css'
  * servers.js. Adding a server means adding data, not editing this page.
  */
 function Home() {
-  // Line the navbar up with the page column while on the homepage, and give it
-  // back its full width when leaving (the navbar persists across pages).
-  useEffect(() => {
-    const inner = document.querySelector('.navbar__inner')
-    inner?.classList.add(styles.navInner)
-    return () => inner?.classList.remove(styles.navInner)
-  }, [])
-
   return (
     <Layout>
       <Head>
