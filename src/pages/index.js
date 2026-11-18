@@ -1,32 +1,46 @@
-import BrowserOnly from '@docusaurus/BrowserOnly'
 import Head from '@docusaurus/Head'
+import Link from '@docusaurus/Link'
 import Layout from '@theme/Layout'
 import { useEffect } from 'react'
 import ServerStatus from '../components/ServerStatus'
 import styles from './index.module.css'
 
-const description = 'coxford'
-
-
-
+/**
+ * The front page: a "Servers" heading with links to the docs and GitHub, then
+ * one card per server from servers.js. Adding a server means adding data, not
+ * editing this page.
+ */
 function Home() {
+  // Line the navbar up with the page column while on the homepage, and give it
+  // back its full width when leaving (the navbar persists across pages).
   useEffect(() => {
-    document.querySelector('.navbar__inner').classList.add('tw-container', 'tw-mx-auto')
+    const inner = document.querySelector('.navbar__inner')
+    inner?.classList.add(styles.navInner)
+    return () => inner?.classList.remove(styles.navInner)
   }, [])
 
   return (
-    <Layout description={description}>
+    <Layout>
       <Head>
-        <title>coxford</title>
+        <title>coxford.net</title>
       </Head>
-      <main className={styles.hero}>
-        <div className="tw-container tw-mx-auto tw-px-6 tw-flex tw-items-center">
-          <div className="tw-w-full tw-py-16 tw-flex tw-flex-col tw-gap-10">
-            <div className={`tw-w-full ${styles.fadeUp} ${styles.delay1}`}>
-              <BrowserOnly>{() => <ServerStatus  />}</BrowserOnly>
-            </div>
+      <div className={styles.backdrop} aria-hidden="true" />
+      <main className={`tw-container tw-mx-auto tw-px-6 ${styles.page}`}>
+        <header className={styles.header}>
+          <h1 className={styles.title}>Servers</h1>
+          <div className={styles.actions}>
+            <Link to="/docs/" className="tw-btn tw-btn-primary tw-normal-case">
+              Read the docs
+            </Link>
+            <Link href="https://github.com/coxfordnetwork" className={`tw-btn tw-btn-ghost tw-normal-case ${styles.ghost}`}>
+              GitHub
+            </Link>
           </div>
-        </div>
+        </header>
+
+        <section className={styles.servers}>
+          <ServerStatus />
+        </section>
       </main>
     </Layout>
   )

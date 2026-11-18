@@ -2,6 +2,7 @@ import Link from '@docusaurus/Link'
 import { clsx } from 'clsx'
 import { useEffect, useRef, useState } from 'react'
 import servers from '../data/servers'
+import copyText from '../utils/copyText'
 
 function Chevron() {
   return (
@@ -31,13 +32,15 @@ function CopyAction({ text, label, onDone }) {
       role="menuitem"
       className="tw-w-full tw-text-left tw-px-3 tw-py-2 tw-text-sm tw-bg-transparent tw-cursor-pointer hover:tw-bg-base-200"
       onClick={() => {
-        navigator.clipboard.writeText(text).then(() => {
-          setCopied(true)
-          setTimeout(() => {
-            setCopied(false)
-            onDone?.()
-          }, 1200)
-        })
+        copyText(text)
+          .then(() => {
+            setCopied(true)
+            setTimeout(() => {
+              setCopied(false)
+              onDone?.()
+            }, 1200)
+          })
+          .catch(() => {})
       }}
     >
       {copied ? 'Copied ✓' : label}
@@ -54,10 +57,12 @@ function CopyButton({ text, label, className }) {
       type="button"
       className={clsx('tw-btn tw-btn-sm !tw-btn-primary tw-whitespace-nowrap', className)}
       onClick={() => {
-        navigator.clipboard.writeText(text).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1200)
-        })
+        copyText(text)
+          .then(() => {
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1200)
+          })
+          .catch(() => {})
       }}
     >
       {copied ? 'Copied \u2713' : label}
@@ -112,7 +117,13 @@ function InstanceRow({ instance, minecraft }) {
     <div className="tw-flex tw-items-start tw-justify-between tw-gap-4 tw-py-4 tw-border-0 tw-border-b tw-border-solid tw-border-base-300">
       <div className="tw-min-w-0">
         <div className="tw-flex tw-items-center tw-gap-2 tw-flex-wrap">
-          <span className="tw-font-medium">{instance.name}</span>
+          {instance.docs ? (
+            <Link to={instance.docs} className="tw-font-medium tw-text-base-content">
+              {instance.name}
+            </Link>
+          ) : (
+            <span className="tw-font-medium">{instance.name}</span>
+          )}
           {version && <span className="tw-badge tw-badge-ghost tw-badge-sm">{version}</span>}
         </div>
         {instance.blurb && <p className="tw-m-0 tw-mt-1 tw-text-sm tw-opacity-70">{instance.blurb}</p>}
@@ -124,8 +135,8 @@ function InstanceRow({ instance, minecraft }) {
         {/* copyOnly: the file is only useful pasted into a launcher's importer
             (Prism takes a URL and detects the format). A "Download" button would
             hand people a zip nothing opens by double-clicking. `links` adds
-            anything else worth reaching — the pack's own page, say — so the row
-            never offers a format that would not actually work. */}
+            other links, such as the pack's own page, so the row never offers a
+            format that would not work. */}
         {primaryUrl && instance.copyOnly && !extraLinks.length && (
           <CopyButton text={primaryUrl} label={instance.copyLabel || 'Copy link'} />
         )}

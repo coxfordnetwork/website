@@ -4,7 +4,7 @@ import CopyButton from './CopyButton'
  * Server address at the top of each server's doc page: the address and a copy
  * button, nothing else. A planned server masks its address.
  *
- * No live status here — the site doesn't ping servers (see utils/serverStatus).
+ * No live status here, because the site doesn't ping servers (see utils/serverStatus).
  * Pack downloads are the instance table's job, so nothing else belongs here.
  */
 export default function Address({ server }) {

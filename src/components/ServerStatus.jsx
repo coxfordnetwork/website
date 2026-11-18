@@ -1,82 +1,77 @@
 import Link from '@docusaurus/Link'
-import { clsx } from 'clsx'
 import servers from '../data/servers'
-import { displayVersion, useServerStatus } from '../utils/serverStatus'
-import Card from './Card'
 import CopyButton from './CopyButton'
-import StatusBadge from './StatusBadge'
+import styles from './ServerStatus.module.css'
 
 const MASK = '***'
 
 /**
- * Every card carries the same things in the same places — name, platform, version, IP,
- * blurb, See more — whether the server is vanilla, runs a
- * pack we build, runs someone else's, or doesn't exist yet. Pack downloads live
- * on the server's own doc page, so one card can't end up taller or busier than
- * the one beside it.
- *
- * A `planned` server keeps its slot in the grid and masks anything it can't
- * honestly report, but still links to its page — the page is where you say what
- * the thing is going to be.
+ * One card per server in servers.js. The first line has the name, platform,
+ * version and address; the server's modpacks are listed under it, each with
+ * its import button. A `planned` server shows *** instead of its address.
  */
 function ServerCard({ server }) {
-  const { status, info } = useServerStatus(server)
   const planned = server.status === 'planned'
-  const version = displayVersion(server, status, info)
+  const instances = server.instances || []
 
   return (
-    <Card className={clsx('tw-flex tw-flex-col tw-gap-3', planned && 'tw-opacity-50')}>
-      <div className="tw-flex tw-items-center tw-justify-between tw-gap-3">
-        <div className="tw-flex tw-items-center tw-gap-2">
-          <h3 className="tw-m-0">
-            {server.docs ? (
-              <Link to={server.docs} className="tw-text-base-content hover:tw-underline">
-                {server.name}
-              </Link>
-            ) : (
-              server.name
-            )}
-          </h3>
-          {/* platform then version, same pill either way: what it runs on,
-              then which build of it. */}
-          {server.platform && <span className="tw-badge tw-badge-ghost">{server.platform}</span>}
-          {version && <span className="tw-badge tw-badge-ghost">{version}</span>}
-        </div>
-        <StatusBadge status={status} />
-      </div>
-
-      <div className="tw-flex tw-items-center tw-gap-1">
-        IP: <code className="tw-pl-2 tw-pr-2 tw-text-sm">{planned ? MASK : server.address}</code>
-        {!planned && (
-          <CopyButton className="tw-btn-xs tw-font-mono" text={server.address} title="Copy server address" />
-        )}
-      </div>
-
-      <p className="tw-m-0 tw-flex-1">{server.description}</p>
-
-      <div className="tw-flex tw-items-center tw-justify-between tw-gap-3 tw-flex-wrap">
-        <div />
-        <div className="tw-flex tw-items-center tw-gap-3">
-          {server.docs && (
-            <Link to={server.docs} className="tw-text-sm tw-underline dark:tw-no-underline tw-whitespace-nowrap">
-              See more
-            </Link>
+    <article className={styles.card}>
+      <div className={styles.head}>
+        <h3 className={styles.name}>
+          <Link to={server.docs}>{server.name}</Link>
+        </h3>
+        <span className={styles.meta}>
+          {[server.platform, server.version, planned && 'Planned'].filter(Boolean).join(' · ')}
+        </span>
+        <span className={styles.address}>
+          <code>{planned ? MASK : server.address}</code>
+          {!planned && (
+            <CopyButton text={server.address} className="tw-btn-sm tw-btn-primary" title="Copy server address" />
           )}
-        </div>
+        </span>
       </div>
-    </Card>
+
+      {instances.length > 0 && (
+        <div className={styles.packs}>
+          <h4 className={styles.label}>Modpacks</h4>
+          <ul>
+            {instances.map((instance) => {
+              const download = instance.external?.download
+              return (
+                <li key={instance.id}>
+                  <div className={styles.pack}>
+                    {instance.docs ? <Link to={instance.docs}>{instance.name}</Link> : instance.name}
+                    {instance.blurb && <span className={styles.blurb}>{instance.blurb}</span>}
+                  </div>
+                  {download && instance.copyOnly && (
+                    <CopyButton
+                      text={download}
+                      label={instance.copyLabel || 'Copy link'}
+                      className="tw-btn-sm tw-btn-primary tw-whitespace-nowrap"
+                    />
+                  )}
+                  {download && !instance.copyOnly && (
+                    <Link href={download} className="tw-btn tw-btn-sm tw-btn-primary tw-normal-case tw-whitespace-nowrap">
+                      Download
+                    </Link>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
+
+      <Link to={server.docs} className={styles.more}>
+        More
+      </Link>
+    </article>
   )
 }
 
-export default function ServerStatus({ stacked = false }) {
+export default function ServerStatus() {
   return (
-    <div
-      className={clsx(
-        'tw-grid tw-gap-4 tw-mx-auto',
-        !stacked && 'tw-gap-8',
-        !stacked && (servers.length === 1 ? 'tw-max-w-[560px]' : 'lg:tw-grid-cols-2'),
-      )}
-    >
+    <div className={styles.list}>
       {servers.map((server) => (
         <ServerCard key={server.id} server={server} />
       ))}

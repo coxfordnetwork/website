@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react'
 /**
  * Live status is OFF. Nothing on the site pings a server any more.
  *
- * Set LIVE_STATUS back to true to bring it back — the ping, the Online/Offline
+ * Set LIVE_STATUS back to true to bring it back. The ping, the Online/Offline
  * pill and the player counts all hang off this one flag, and the call sites
  * already handle 'none' by rendering nothing.
  *
  * `status` is one of:
- *   'planned'  the server doesn't exist yet — nothing is pinged
+ *   'planned'  the server doesn't exist yet, so nothing is pinged
  *   'none'     nothing to report (what every real server returns while off)
  *   'loading' | 'online' | 'offline'   only reachable with LIVE_STATUS on
  */

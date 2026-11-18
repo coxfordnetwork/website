@@ -2,13 +2,13 @@
  * Screenshot galleries, one per server id.
  *
  * Each gallery is a folder under static/img/gallery/. Every image dropped in
- * the folder shows up automatically — nothing to list here. Files sort by
+ * the folder shows up automatically, with nothing to list here. Files sort by
  * name, and the caption comes from the name: `02-spawn-at-night.jpg` reads
  * "Spawn at night".
  *
  * To add a gallery for another server, create its folder and add a line below.
  * `require.context` is resolved at build time, so the path AND the file pattern
- * must be written out literally in each call — a shared constant is ignored and
+ * must be written out literally in each call. A shared constant is ignored and
  * every file in the folder (the README included) gets bundled as an image.
  */
 

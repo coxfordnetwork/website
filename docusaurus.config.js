@@ -9,9 +9,9 @@ const config = {
   future: {
     v4: true,
   },
-  title: 'coxford',
+  title: 'coxford.net',
   tagline: '',
-  favicon: '/img/logos/coxford.svg',
+  favicon: '/img/logos/goat.png',
 
   url: 'https://coxford.net',
   baseUrl: '/',
@@ -53,36 +53,13 @@ const config = {
     },
     navbar: {
       hideOnScroll: true,
-      title: 'coxford network',
+      title: 'coxford.net',
       logo: {
-        // Two files rather than one: the mark is a flat silhouette, and the
-        // site's theme toggle is its own switch, so it can't be a media query
-        // inside the SVG the way the favicon's is.
-        alt: 'coxford',
-        src: 'img/logos/coxford-light.svg',
-        srcDark: 'img/logos/coxford-dark.svg',
+        alt: 'coxford.net goat',
+        src: 'img/logos/goat.png',
       },
-      items: [
-        // faqs.md carried `slug: /`, so it was the /docs/ index; with it gone
-        // there's no bare /docs/ route. docSidebar points at whatever sits
-        // first in the `docs` sidebar, so this keeps working as pages move.
-        { type: 'docSidebar', sidebarId: 'docs', label: 'Docs', position: 'right' },
-        {
-          // Launcher downloads, in place of the launcher cards that used to be
-          // repeated on every server page. Styles live in src/styles/custom.css
-          // under `.launcher-link`; the logos are in static/img/logos/.
-          type: 'html',
-          position: 'right',
-          value: `<span class="launcher-links">
-            <a class="launcher-link" href="https://prismlauncher.org/download/" target="_blank" rel="noopener noreferrer" title="Get Prism Launcher" aria-label="Get Prism Launcher">
-              <img src="/img/logos/prismlauncher.svg" alt="Prism Launcher" width="20" height="20" />
-            </a>
-<!--            <a class="launcher-link" href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer" title="Get the Modrinth App" aria-label="Get the Modrinth App">-->
-<!--              <img src="/img/logos/modrinth.svg" alt="Modrinth App" width="20" height="20" />-->
-<!--            </a>-->
-          </span>`,
-        },
-      ],
+      // Search only: the docs are reached from the homepage and by searching.
+      items: [{ type: 'search', position: 'right' }],
     },
     prism: {
       theme: prismThemes.github,
@@ -92,6 +69,24 @@ const config = {
   },
 
   plugins: ['./docusaurus-tailwind-v3'],
+
+  // Offline full-text search over the docs: the index is built into the site
+  // at build time, so there's no third-party service. It only works in a
+  // production build (`pnpm build && pnpm serve`), not `pnpm start`.
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        hashed: true,
+        indexBlog: false,
+        indexPages: true,
+        docsRouteBasePath: '/docs',
+        highlightSearchTermsOnTargetPage: false,
+        searchBarShortcutHint: true,
+      }),
+    ],
+  ],
 }
 
 export default config

@@ -1,13 +1,15 @@
 module.exports = {
   docs: [
+    // The overview: what coxford.net is, every server, and the important links.
+    { type: 'doc', id: 'index', label: 'coxford.net' },
+    // One category per server: the category opens the server's page, and its
+    // modpacks sit underneath. Keep the order in step with src/data/servers.js.
     {
       type: 'category',
-      label: 'Servers',
+      label: 'CoxfordMC',
+      link: { type: 'doc', id: 'servers/minecraft' },
       collapsed: false,
-      // Same order as the homepage cards, which follow the array order in
-      // src/data/servers.js. Keep the two in step.
-      // 'servers/beamng' is parked with its entry there too.
-      items: ['servers/minecraft'],
+      items: ['modpacks/vanilla-plus-plus', 'modpacks/legacyconsole'],
     },
   ],
 }

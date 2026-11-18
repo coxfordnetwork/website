@@ -1,49 +1,33 @@
 /**
- * The servers shown on the homepage.
+ * The servers and their modpacks. The homepage cards, the server table in the
+ * docs and the modpack pages all read from this list.
  *
- * To add a server, append an entry here — it shows up on the homepage
- * automatically. Give it a docs page under docs/servers/ and list it in
- * sidebars.js.
+ * To add a server, add an entry here, give it a page under docs/servers/, and
+ * list that page in sidebars.js.
  *
  * Fields:
- * - platform:   the badge before the version — 'Minecraft', 'BeamNG'. It says
- *               what the thing runs on, so the name doesn't have to: the card
- *               reads `Minecraft` `26.2`  Coxford MC, not the old
- *               "Minecraft - Coxford Network (Vanilla)".
- * - game:       kept for the (currently disabled) live status check; see
- *               LIVE_STATUS in utils/serverStatus.js. Nothing is pinged today,
- *               so this only documents what a server is.
- * - status:     'planned' holds the slot for a server that isn't up yet. The
- *               card renders greyed out with *** in place of anything it can't
- *               honestly report, and no ping is made. Drop the field to make
- *               the card real — the data below it is already correct.
- * - version:    the MINECRAFT version, and nothing else. It is only the
- *               fallback for the card's badge: while the server is up the badge
- *               shows what the ping actually reports, so a declared and a live
- *               version can never sit next to each other. Pack versions belong
- *               on the instance, not here.
- * - docs:       the server's documentation page (address, how to join).
- * - instances:  the client setups for this server, rendered as the table on its
- *               doc page. Zero, one or several — a vanilla server can have
- *               none, and nothing renders. Each is
- *                 { id, name, blurb?, external: { version?, url, download } }
- *               where `download` is a direct link to the file (for our packs, a
- *               zip on Google Drive — see the README) and `url` is its page.
- *               Add `copyOnly: true` (with an optional `copyLabel`) when the file
- *               is only useful pasted into a launcher rather than downloaded — a
- *               MultiMC/Prism instance zip, or a CurseForge pack. The row then
- *               shows a copy button instead of the split Download menu.
- *               `links: [{ label, href }]` adds entries beside it (the pack's
- *               own page, say); with none, the copy button stands alone.
+ * - name, platform, version, address: the first line of the server's card.
+ *   `version` is the game version the server accepts.
+ * - status:     'planned' shows the card with *** for the address, for a
+ *               server that isn't up yet. Remove it once the server is running.
+ * - docs:       the server's docs page.
+ * - instances:  the server's modpacks, shown on its card and in the table on
+ *               its docs page. Each is
+ *                 { id, name, blurb?, docs?, external: { version?, url, download } }
+ *               `url` is the pack's repository, `download` the file itself,
+ *               and `docs` the pack's page under docs/modpacks/.
+ *               `copyOnly: true` (with an optional `copyLabel`) shows a copy
+ *               button for the link instead of a Download menu, for files that
+ *               get pasted into a launcher. `links: [{ label, href }]` adds
+ *               more links next to it.
  */
 const servers = [
   {
     id: 'minecraft',
-    name: 'Coxford MC',
+    name: 'CoxfordMC',
     platform: 'Minecraft',
     address: 'mc.coxford.net',
     version: '1.8-26.3',
-    description: 'java server that bedrock can join too, with plug-and-play modpacks',
     docs: '/docs/servers/minecraft/',
     instances: [
       {
@@ -54,7 +38,8 @@ const servers = [
         // of the repo's main branch, so it never changes and always serves the
         // latest push. The last path segment is free text: Prism names the
         // imported instance after it, so keep it as the pack's name.
-        // The repo must stay public — Prism can't log in to GitHub.
+        // The repo must stay public, because Prism can't log in to GitHub.
+        docs: '/docs/modpacks/vanilla-plus-plus/',
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
@@ -70,40 +55,12 @@ const servers = [
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
         // Same GitHub main-branch zip scheme as Vanilla++ above. The import
         // only works once the instance files are pushed to the repo.
+        docs: '/docs/modpacks/legacyconsole/',
         copyOnly: true,
         copyLabel: 'Copy instance link',
         external: {
           url: 'https://github.com/coxfordnetwork/LegacyConsole',
           download: 'https://github.com/coxfordnetwork/LegacyConsole/archive/main/LegacyConsole.zip',
-        },
-      },
-    ],
-  },
-  // BeamNG is parked until the server actually exists. To bring it back:
-  //   1. uncomment this entry
-  //   2. rename docs/servers/_beamng.mdx -> beamng.mdx (Docusaurus ignores
-  //      files prefixed with an underscore, which is what keeps the page out
-  //      of the build while this entry is gone -- the page does
-  //      servers.find(id === 'beamng') and would fail on undefined)
-  //   3. put 'servers/beamng' back in sidebars.js
-  //
-  {
-    id: 'beamng',
-    name: 'Multiplayer (Modded)',
-    platform: 'BeamNG',
-    game: 'beamng',
-    address: 'beamng.coxford.net',
-    description: 'BeamNG.drive multiplayer over BeamMP.',
-    docs: '/docs/servers/beamng/',
-    status: 'planned',
-    instances: [
-      {
-        id: 'beammp',
-        name: 'BeamMP launcher',
-        blurb: 'Required! Patches BeamNG.drive for multiplayer (fyi, you need the game on Steam first).',
-        external: {
-          url: 'https://beammp.com/',
-          download: 'https://beammp.com/installer/BeamMP_Installer.zip',
         },
       },
     ],
