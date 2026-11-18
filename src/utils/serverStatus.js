@@ -1,58 +1,95 @@
 import { useEffect, useState } from 'react'
 
-const TIMEOUT_MS = 5000
-const INTERVAL_MS = 30000
+/** No answer within this long after connecting counts as offline. */
+const CONNECT_TIMEOUT_MS = 5000
+
+/** After the plugin refuses the stream outright (e.g. the tunnel is up but the
+    server isn't), try again this often. */
+const RETRY_MS = 10000
 
 /**
  * Live status for a server that has a `statusUrl` in servers.js: the address
  * of its CoxfordStatus plugin (see status-plugin/). Returns one of
  *
  *   { status: 'none' }                      no statusUrl, or a planned server
- *   { status: 'pinging' }                   the first check hasn't answered yet
+ *   { status: 'pinging' }                   still waiting for the first answer
  *   { status: 'online', players, max }
- *   { status: 'offline' }                   no answer within 5 seconds, or an error
+ *   { status: 'offline' }                   no answer within 5 seconds, or the
+ *                                           connection dropped
  *
- * It checks again every 30 seconds while the tab is visible, and right away
- * when the tab comes back into view. Later checks keep showing the last result
- * until they answer, so the dot doesn't flash yellow every 30 seconds.
+ * It keeps one connection open to the plugin's /events stream, which sends the
+ * status straight away and again the moment anyone joins or leaves. If the
+ * connection drops (the server stopped or crashed) the status goes offline at
+ * once, and the browser keeps trying to reconnect, so it turns green again on
+ * its own when the server is back. The connection is closed while the tab is
+ * hidden and reopened when it comes back into view, which keeps showing the
+ * last status until the first answer arrives.
  */
 export function useServerStatus(server) {
   const url = server?.status === 'planned' ? null : server?.statusUrl || null
   const [state, setState] = useState({ status: url ? 'pinging' : 'none' })
 
   useEffect(() => {
-    if (!url) {
+    if (!url || typeof EventSource === 'undefined') {
       return undefined
     }
 
-    let cancelled = false
+    const eventsUrl = new URL('events', url).href
+    let source = null
+    let connectTimer = null
+    let retryTimer = null
 
-    const check = () => {
-      if (document.hidden) {
+    function connect() {
+      if (source || document.hidden) {
         return
       }
-      fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS) })
-        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-        .then((data) => {
-          if (!cancelled) {
-            setState(data.online ? { status: 'online', players: data.players, max: data.max } : { status: 'offline' })
-          }
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setState({ status: 'offline' })
-          }
-        })
+      source = new EventSource(eventsUrl)
+      connectTimer = setTimeout(() => setState({ status: 'offline' }), CONNECT_TIMEOUT_MS)
+
+      source.onmessage = (event) => {
+        clearTimeout(connectTimer)
+        try {
+          const data = JSON.parse(event.data)
+          setState(data.online ? { status: 'online', players: data.players, max: data.max } : { status: 'offline' })
+        } catch {
+          setState({ status: 'offline' })
+        }
+      }
+
+      source.onerror = () => {
+        clearTimeout(connectTimer)
+        setState({ status: 'offline' })
+        // A dropped connection is retried by the browser itself. An error
+        // response (a 502 from the tunnel, say) closes it for good, so start
+        // a new one later.
+        if (source.readyState === EventSource.CLOSED) {
+          source = null
+          retryTimer = setTimeout(connect, RETRY_MS)
+        }
+      }
     }
 
-    check()
-    const timer = setInterval(check, INTERVAL_MS)
-    document.addEventListener('visibilitychange', check)
+    function disconnect() {
+      source?.close()
+      source = null
+      clearTimeout(connectTimer)
+      clearTimeout(retryTimer)
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) {
+        disconnect()
+      } else {
+        connect()
+      }
+    }
+
+    connect()
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
-      cancelled = true
-      clearInterval(timer)
-      document.removeEventListener('visibilitychange', check)
+      disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [url])
 

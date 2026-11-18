@@ -1,8 +1,9 @@
 # The address and port the status page listens on. It only ever answers with
-# the player count, e.g. {"online":true,"players":3,"max":20}.
+# the player count, e.g. {"online":true,"players":3,"max":20}, which the
+# Minecraft server list already shows to anyone.
 #
-# 127.0.0.1 keeps it off the network, for when a Cloudflare Tunnel (or another
-# proxy on the same machine) serves it over HTTPS. Use 0.0.0.0 to listen on
-# every interface instead.
-bind: 127.0.0.1
+# 0.0.0.0 listens on every interface, so the site can reach it wherever the
+# server runs, as long as the port is open. Use 127.0.0.1 to keep it off the
+# network, for when a proxy on the same machine serves it.
+bind: 0.0.0.0
 port: 25580
