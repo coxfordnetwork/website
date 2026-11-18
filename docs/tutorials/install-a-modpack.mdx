@@ -1,0 +1,33 @@
+---
+title: Installing a modpack
+---
+
+import InstanceTable from '@site/src/components/InstanceTable'
+import Screenshot from '@site/src/components/Screenshot'
+import servers from '@site/src/data/servers'
+
+export const address = servers.find((s) => s.id === 'minecraft').address
+
+# Installing a modpack
+
+The modpacks are [Prism Launcher](https://prismlauncher.org/download/) instances, so install Prism first if you don't have it.
+
+**1.** Press **Copy link** next to the modpack you want:
+
+<InstanceTable serverId="minecraft" />
+
+**2.** In Prism Launcher, click **Add Instance**, top-left.
+
+<Screenshot
+  src="/img/prism/1-add-instance.png"
+  alt="Prism Launcher's main window, with the Add Instance button highlighted in the top-left corner"
+/>
+
+**3.** Choose **Import**, paste the link, and press **OK**. Prism downloads and sets up the instance. The packs are large, so give it a few minutes.
+
+<Screenshot
+  src="/img/prism/2-paste-link.png"
+  alt="The Import pane of the New Instance window, with Import selected on the left and the pack link pasted into the direct-download field"
+/>
+
+**4.** Launch it, then *Multiplayer → Add Server* and paste the server's address, <code>{address}</code>.

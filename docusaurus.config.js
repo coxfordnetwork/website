@@ -58,8 +58,18 @@ const config = {
         alt: 'coxford.net goat',
         src: 'img/logos/goat.png',
       },
-      // Search only: the docs are reached from the homepage and by searching.
-      items: [{ type: 'search', position: 'right' }],
+      // Search, then a GitHub icon just before the theme toggle. The docs are
+      // reached from the homepage cards and by searching.
+      items: [
+        { type: 'search', position: 'right' },
+        {
+          href: 'https://github.com/coxfordnetwork',
+          position: 'right',
+          className: 'header-github-link',
+          'aria-label': 'GitHub',
+          title: 'GitHub',
+        },
+      ],
     },
     prism: {
       theme: prismThemes.github,

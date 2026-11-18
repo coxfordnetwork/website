@@ -1,0 +1,8 @@
+# The address and port the status page listens on. It only ever answers with
+# the player count, e.g. {"online":true,"players":3,"max":20}.
+#
+# 127.0.0.1 keeps it off the network, for when a Cloudflare Tunnel (or another
+# proxy on the same machine) serves it over HTTPS. Use 0.0.0.0 to listen on
+# every interface instead.
+bind: 127.0.0.1
+port: 25580

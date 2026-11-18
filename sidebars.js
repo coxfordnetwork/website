@@ -1,7 +1,5 @@
 module.exports = {
   docs: [
-    // The overview: what coxford.net is, every server, and the important links.
-    { type: 'doc', id: 'index', label: 'coxford.net' },
     // One category per server: the category opens the server's page, and its
     // modpacks sit underneath. Keep the order in step with src/data/servers.js.
     {
@@ -10,6 +8,13 @@ module.exports = {
       link: { type: 'doc', id: 'servers/minecraft' },
       collapsed: false,
       items: ['modpacks/vanilla-plus-plus', 'modpacks/legacyconsole'],
+    },
+    // Step-by-step guides that apply across servers and modpacks.
+    {
+      type: 'category',
+      label: 'Tutorials',
+      collapsed: false,
+      items: ['tutorials/install-a-modpack'],
     },
   ],
 }

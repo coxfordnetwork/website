@@ -12,6 +12,7 @@ pnpm run build  # production build
 - What's inside each modpack: `src/data/modpacks.js`
 - Docs: `docs/`, sidebar in `sidebars.js`
 - Screenshots: drop images into `static/img/gallery/<server id>/`; they appear on that server's page automatically
+- The online dot and player count on the homepage come from the server plugin in `status-plugin/` (setup in its README)
 
 ## Updating a modpack
 

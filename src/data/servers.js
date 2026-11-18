@@ -8,6 +8,10 @@
  * Fields:
  * - name, platform, version, address: the first line of the server's card.
  *   `version` is the game version the server accepts.
+ * - statusUrl:  where the server's CoxfordStatus plugin answers over HTTPS
+ *               (see status-plugin/README.md). With it, the card shows a
+ *               green, yellow or red dot and the player count. Leave it out
+ *               for a server without the plugin, and no dot is shown.
  * - status:     'planned' shows the card with *** for the address, for a
  *               server that isn't up yet. Remove it once the server is running.
  * - docs:       the server's docs page.
@@ -27,6 +31,7 @@ const servers = [
     name: 'CoxfordMC',
     platform: 'Minecraft',
     address: 'mc.coxford.net',
+    statusUrl: 'https://status.coxford.net/',
     version: '1.8-26.3',
     docs: '/docs/servers/minecraft/',
     instances: [
@@ -41,7 +46,7 @@ const servers = [
         // The repo must stay public, because Prism can't log in to GitHub.
         docs: '/docs/modpacks/vanilla-plus-plus/',
         copyOnly: true,
-        copyLabel: 'Copy instance link',
+        copyLabel: 'Copy link',
         external: {
           url: 'https://github.com/coxfordnetwork/VanillaPlusPlus',
           download: 'https://github.com/coxfordnetwork/VanillaPlusPlus/archive/main/Vanilla++.zip',
@@ -50,14 +55,14 @@ const servers = [
       {
         id: 'consolerevamp',
         name: 'LegacyConsole',
-        blurb: 'Java Edition, but with an Xbox 360 vibe. controller support, old textures and sounds, console settings. Built for a TV.',
+        blurb: 'Modern Minecraft, but modded to feel like old-school Xbox 360 Edition.',
         // Same mod list as BasicallyVanilla plus Controlify, on the same
         // Minecraft version, so it joins exactly like BasicallyVanilla does.
         // Same GitHub main-branch zip scheme as Vanilla++ above. The import
         // only works once the instance files are pushed to the repo.
         docs: '/docs/modpacks/legacyconsole/',
         copyOnly: true,
-        copyLabel: 'Copy instance link',
+        copyLabel: 'Copy link',
         external: {
           url: 'https://github.com/coxfordnetwork/LegacyConsole',
           download: 'https://github.com/coxfordnetwork/LegacyConsole/archive/main/LegacyConsole.zip',

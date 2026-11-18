@@ -1,0 +1,5 @@
+name: CoxfordStatus
+version: '${project.version}'
+main: net.coxford.status.CoxfordStatus
+api-version: '1.21'
+description: Serves the online player count over HTTP for coxford.net.

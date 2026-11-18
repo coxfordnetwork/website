@@ -59,7 +59,12 @@ export default function ModList({ packId }) {
           <tr>
             <th scope="row">Import link</th>
             <td>
-              <CopyButton text={instance.external.download} label="Copy instance link" className="tw-btn-sm" />
+              <CopyButton
+                text={instance.external.download}
+                tooltip={instance.external.download}
+                label="Copy link"
+                className="tw-btn-sm"
+              />
             </td>
           </tr>
         </tbody>

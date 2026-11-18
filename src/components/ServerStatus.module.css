@@ -63,9 +63,82 @@
 
 .address {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin-left: auto;
+}
+
+/* Status: Apple's system green, yellow and red (lighter in dark mode). */
+.presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.25rem;
+}
+
+.dot {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.online {
+  color: #34c759;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.pinging {
+  color: #ffcc00;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.offline {
+  color: #ff3b30;
+}
+
+:global([data-theme='dark']) .online {
+  color: #30d158;
+}
+
+:global([data-theme='dark']) .pinging {
+  color: #ffd60a;
+}
+
+:global([data-theme='dark']) .offline {
+  color: #ff453a;
+}
+
+/* Same size as the "Minecraft · version" line to its left. */
+.players {
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The sad face beside "Offline": a bit taller than the letters, centered on
+   them. */
+.sad {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: 0.1em;
+  vertical-align: -0.25em;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinging {
+    animation: none;
+  }
 }
 
 .address code {
@@ -129,16 +202,22 @@
   font-size: 0.875rem;
 }
 
+.packs li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* The same light pill as "Read the docs" on the homepage. */
 .more {
-  align-self: flex-start;
-  margin-top: 1.25rem;
   color: var(--ifm-font-color-base);
-  font-size: 0.875rem;
-  font-weight: 600;
+  background: color-mix(in srgb, var(--ifm-font-color-base) 5%, transparent);
+  border: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ifm-font-color-base) 12%, transparent);
 }
 
 .more:hover {
-  opacity: 0.7;
+  color: var(--ifm-font-color-base);
+  background: color-mix(in srgb, var(--ifm-font-color-base) 10%, transparent);
   text-decoration: none;
 }
 

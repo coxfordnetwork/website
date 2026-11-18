@@ -5,6 +5,7 @@ node_modules/
 build/
 .docusaurus/
 .cache-loader/
+status-plugin/target/
 
 # Netlify
 .netlify/

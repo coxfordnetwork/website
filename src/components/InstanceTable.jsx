@@ -48,13 +48,17 @@ function CopyAction({ text, label, onDone }) {
   )
 }
 
-/** A primary button that copies to the clipboard and confirms in place. */
+/**
+ * A primary button that copies to the clipboard and confirms in place.
+ * Hovering shows the link it copies (see [data-tooltip] in custom.css).
+ */
 function CopyButton({ text, label, className }) {
   const [copied, setCopied] = useState(false)
 
   return (
     <button
       type="button"
+      data-tooltip={text}
       className={clsx('tw-btn tw-btn-sm !tw-btn-primary tw-whitespace-nowrap', className)}
       onClick={() => {
         copyText(text)
