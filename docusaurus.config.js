@@ -27,6 +27,9 @@ const config = {
     locales: ['en'],
   },
 
+  // small site-wide behaviours (the goat flips when you click it)
+  clientModules: ['./src/clientModules/goatFlip.js'],
+
   presets: [
     [
       'classic',

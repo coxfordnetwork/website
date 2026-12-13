@@ -7,7 +7,7 @@ import styles from './ServerStatus.module.css'
 
 const MASK = '***'
 
-const LABELS = { pinging: 'Checking', online: 'Online', offline: 'Offline' }
+const LABELS = { pinging: 'Checking', online: 'Online', offline: 'Offline', maintenance: 'Maintenance' }
 
 /**
  * A frowning face drawn in the text color, with lines about as thick as the
@@ -36,6 +36,7 @@ function Presence({ live }) {
           {live.players}/{live.max}
         </span>
       )}
+      {live.status === 'maintenance' && <span className={styles.players}>Maintenance</span>}
       {live.status === 'offline' && (
         <span className={styles.players}>
           Offline <SadFace />

@@ -99,6 +99,16 @@
   color: #ff3b30;
 }
 
+/* /maintenance on: bright orange */
+.maintenance {
+  color: #ff9500;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+}
+
+:global([data-theme='dark']) .maintenance {
+  color: #ff9f0a;
+}
+
 :global([data-theme='dark']) .online {
   color: #30d158;
 }

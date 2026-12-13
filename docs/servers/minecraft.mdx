@@ -13,9 +13,13 @@ export const server = servers.find((s) => s.id === 'minecraft')
 
 <Address server={server} />
 <Gallery serverId="minecraft" />
-A Minecraft: Java Edition server, version **{server.version}** (vanilla and modded). A number of mods are natively supported, e.g. LoD support.
+A Minecraft: Java Edition survival server, version **{server.version}**. Vanilla Minecraft works fine on it.
 
-Vanilla Minecraft does work fine on the server.
+It plays like normal survival, with a few additions:
 
-For a ready-made setup with voice chat, LoD support, etc., import one of these instances into [Prism Launcher](/docs/tutorials/install-a-modpack/):
+- **Tree chop.** Breaking a log with an axe fells the whole tree. Hold sneak to break a single log, or turn it off for yourself with `/timberella toggle`. Wooden axes don't trigger it.
+- **Voice chat.** Proximity voice chat for players with the [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) mod.
+- **LoD support.** The server sends far terrain to players using [Distant Horizons](https://modrinth.com/mod/distanthorizons), or [Voxy](https://modrinth.com/mod/voxy) with [LOD Server Support](https://modrinth.com/mod/lod-server-support).
+
+For a ready-made setup with voice chat, shaders, etc., import one of these instances into [Prism Launcher](/docs/tutorials/install-a-modpack/):
 <InstanceTable serverId="minecraft" />

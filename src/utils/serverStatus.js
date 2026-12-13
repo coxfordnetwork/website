@@ -93,5 +93,42 @@ export function useServerStatus(server) {
     }
   }, [url])
 
-  return state
+  const maintenance = useMaintenance(server)
+  return maintenance && state.status !== 'none' ? { status: 'maintenance' } : state
+}
+
+/** How often to re-check the maintenance flag while the page is visible. */
+const MAINTENANCE_POLL_MS = 15000
+
+/**
+ * True while the server is in maintenance mode (/maintenance on). The server writes a small
+ * JSON flag to `maintenanceUrl` (coxford.net/live/maintenance.json); re-checked every 15 seconds.
+ */
+function useMaintenance(server) {
+  const url = server?.status === 'planned' ? null : server?.maintenanceUrl || null
+  const [on, setOn] = useState(false)
+
+  useEffect(() => {
+    if (!url) return undefined
+    let alive = true
+    let timer = null
+    async function check() {
+      if (!document.hidden) {
+        try {
+          const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' })
+          if (r.ok && alive) setOn(Boolean((await r.json()).maintenance))
+        } catch {
+          /* can't reach it: keep the last answer */
+        }
+      }
+      if (alive) timer = setTimeout(check, MAINTENANCE_POLL_MS)
+    }
+    check()
+    return () => {
+      alive = false
+      clearTimeout(timer)
+    }
+  }, [url])
+
+  return on
 }

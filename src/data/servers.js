@@ -31,8 +31,9 @@ const servers = [
     name: 'CoxfordMC',
     platform: 'Minecraft',
     address: 'mc.coxford.net',
-    statusUrl: 'https://status.coxford.net/',
-    version: '1.8-26.3',
+    statusUrl: 'https://coxford.net/status/',
+    maintenanceUrl: 'https://coxford.net/live/maintenance.json',
+    version: '26.4',
     docs: '/docs/servers/minecraft/',
     instances: [
       {
