@@ -38,14 +38,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
         },
-        // posts written in uPanel's CMS (blog/<date>-<slug>.md), shown at /posts/
-        blog: {
-          path: 'blog',
-          routeBasePath: 'posts',
-          blogTitle: 'Posts',
-          blogSidebarTitle: 'Recent posts',
-          onUntruncatedBlogPosts: 'ignore',
-        },
+        blog: false,
         theme: {
           customCss: './src/styles/custom.css',
         },
@@ -71,7 +64,6 @@ const config = {
       // Search, then a GitHub icon just before the theme toggle. The docs are
       // reached from the homepage cards and by searching.
       items: [
-        { to: '/posts/', label: 'Posts', position: 'left' },
         { type: 'search', position: 'right' },
         {
           href: 'https://github.com/coxfordnetwork',
@@ -100,8 +92,7 @@ const config = {
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
       ({
         hashed: true,
-        indexBlog: true,
-        blogRouteBasePath: '/posts',
+        indexBlog: false,
         indexPages: true,
         docsRouteBasePath: '/docs',
         highlightSearchTermsOnTargetPage: false,
